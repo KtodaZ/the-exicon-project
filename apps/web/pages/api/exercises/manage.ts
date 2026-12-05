@@ -16,7 +16,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const db = await getDatabase();
-    const exercisesCollection = db.collection('exercises');
+    const exercisesCollection = db.collection<{ _id: string; [key: string]: any }>('exercises');
 
     if (req.method === 'GET') {
       // List exercises with status filtering for admins/maintainers OR get single exercise

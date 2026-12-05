@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const db = await getDatabase();
-    const lexiconCollection = db.collection('lexicon');
+    const lexiconCollection = db.collection<{ _id: string; [key: string]: any }>('lexicon');
 
     if (req.method === 'GET') {
       // List lexicon items with status filtering for admins/maintainers OR get single lexicon item

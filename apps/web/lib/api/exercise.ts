@@ -1071,7 +1071,7 @@ export async function createExercise(exerciseData: {
   });
 
   const db = await getDatabase();
-  const collection = db.collection('exercises');
+  const collection = db.collection<{ _id: string; [key: string]: any }>('exercises');
 
   // Generate URL slug from name
   const urlSlug = exerciseData.name
