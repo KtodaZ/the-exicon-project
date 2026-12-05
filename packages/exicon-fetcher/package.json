@@ -21,7 +21,6 @@
     "upload-lexicon": "node dist/uploadLexiconToMongo.js"
   },
   "dependencies": {
-    "ai": "^2.2.31",
     "dotenv": "^16.5.0",
     "fs-extra": "^11.1.1",
     "mongodb": "^6.16.0",

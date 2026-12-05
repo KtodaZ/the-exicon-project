@@ -34,7 +34,7 @@
     "js-cookie": "^3.0.1",
     "lucide-react": "^0.511.0",
     "mongodb": "^6.16.0",
-    "next": "^14.2.0",
+    "next": "^15.5.29",
     "next-mdx-remote": "^6.0.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@eslint/config-array": "^0.20.0",
-    "@faker-js/faker": "^7.6.0",
+    "@faker-js/faker": "^10.5.0",
     "@types/js-cookie": "^3.0.2",
     "autoprefixer": "^10.4.4",
     "eslint": "8.17.0",

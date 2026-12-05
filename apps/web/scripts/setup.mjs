@@ -66,7 +66,7 @@ const setup = async () => {
     const records = [...Array(10)].map(() => {
       const firstName = faker.person.firstName();
       const lastName = faker.person.lastName();
-      const username = faker.internet.userName({ firstName, lastName });
+      const username = faker.internet.username({ firstName, lastName });
       const email = faker.internet.email({ firstName, lastName });
       const image = faker.image.avatar();
 
