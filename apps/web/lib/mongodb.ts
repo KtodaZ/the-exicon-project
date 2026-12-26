@@ -20,53 +20,29 @@ const options = {
 };
 
 declare global {
-  var _mongoClientPromise: Promise<MongoClient>;
+  var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
 
-let clientPromise: Promise<MongoClient>;
-
-if (process.env.NODE_ENV === 'development') {
-  // In development mode, use a global variable so that the value
-  // is preserved across module reloads caused by HMR (Hot Module Replacement).
+// Shares one client across requests (and across dev module reloads). A failed
+// connection is forgotten, so the next request tries again instead of getting
+// the same error until the server restarts.
+export const getClient = (): Promise<MongoClient> => {
   if (!global._mongoClientPromise) {
-    console.log('Creating new MongoDB client in development mode');
-    const client = new MongoClient(uri, options);
-    global._mongoClientPromise = client.connect()
-      .then(client => {
-        console.log('MongoDB connected successfully in development mode');
-        return client;
-      })
+    global._mongoClientPromise = new MongoClient(uri, options)
+      .connect()
       .catch(err => {
-        console.error('Failed to connect to MongoDB in development mode:', err);
+        console.error('Failed to connect to MongoDB:', err);
+        global._mongoClientPromise = undefined;
         throw err;
       });
-  } else {
-    console.log('Reusing existing MongoDB client in development mode');
   }
-  clientPromise = global._mongoClientPromise;
-} else {
-  // In production mode, it's best to not use a global variable.
-  console.log('Creating new MongoDB client in production mode');
-  const client = new MongoClient(uri, options);
-  clientPromise = client.connect()
-    .then(client => {
-      console.log('MongoDB connected successfully in production mode');
-      return client;
-    })
-    .catch(err => {
-      console.error('Failed to connect to MongoDB in production mode:', err);
-      throw err;
-    });
-}
-
-// Export a module-scoped MongoClient promise. By doing this in a
-// separate module, the client can be shared across functions.
-export default clientPromise;
+  return global._mongoClientPromise;
+};
 
 // Export a helper function to get the configured database
 export const getDatabase = async () => {
   try {
-    const client = await clientPromise;
+    const client = await getClient();
     const db = client.db(databaseName);
     console.log('Successfully connected to database:', db.databaseName);
     return db;
